@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-navy-900: #0B1026;
+  --color-navy-800: #111827;
+  --color-navy-700: #1a1f35;
+  
+  --color-gold-300: #FCD9B8;
+  --color-gold-400: #F4C49A;
+  --color-gold-500: #E9B17A;
+  --color-gold-600: #D4A076;
+  
+  --color-beige-100: #FDF7F0;
+  --color-beige-200: #F5E6D3;
+  
+  /* Fonts */
+  --font-arabic: 'Amiri', 'Scheherazade New', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
+  --animate-fade-in: fadeIn 1.5s ease-out;
+  --animate-slide-up: slideUp 0.8s ease-out;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes glow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-navy-900);
+    color: var(--color-beige-100);
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(233, 177, 122, 0.05) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(233, 177, 122, 0.05) 0%, transparent 20%);
+  }
+}
+
+@utility arabic-text {
+  font-family: var(--font-arabic);
+  line-height: 1.625;
+}
+
+@utility rtl {
+  direction: rtl;
+}
+
+@utility geometric-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 L30 5' stroke='rgba(233, 177, 122, 0.05)' fill='none' stroke-width='0.5' /%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
